@@ -14,7 +14,7 @@ import fs from 'node:fs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'zijin.sqlite')
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT || process.env.SERVER_PORT || 3001
 const JWT_SECRET = process.env.JWT_SECRET || 'zijin-compliance-secret-2026'
 
 const db = new DatabaseSync(DB_PATH, { readOnly: false })
